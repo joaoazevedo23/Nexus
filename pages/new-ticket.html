@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Enviar Novo Chamado</title>
+    <link rel="stylesheet" href="../styles/style.css"> 
+</head>
+<body class="ticket-page">
+    <header class="app-header">
+        <div class="logo">NEXUS</div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">INÍCIO</a>
+            <a href="new-ticket.html" class="nav-link">ABRIR CHAMADO</a>
+            <a href="view-tickets.html" class="nav-link">VER CHAMADOS</a>
+        </nav>
+    </header>
+
+    <main class="form-container">
+        <h2>ABRIR UM NOVO CHAMADO</h2>
+        <form id="ticket-submission-form" class="nexus-form" action="../submit_ticket.php" method="POST">
+            
+            <div class="form-group half-width">
+                <label for="title">TÍTULO</label>
+                <input type="text" id="title" name="title" placeholder="Título resumido do problema" required>
+            </div>
+            
+            <div class="form-group half-width">
+                <label for="department">DEPARTAMENTO</label>
+                <select id="department" name="department" required>
+                    <option value="">Selecione o seu departamento</option>
+                    <option value="Administrativo">Administrativo</option>
+                    <option value="Financeiro">Financeiro</option>
+                    <option value="Vendas">Vendas</option>
+                    <option value="Produção">Produção</option>
+                    <option value="RH">Recursos Humanos (RH)</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="category">CATEGORIA</label>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="category" value="Hardware" required> <span>Hardware</span></label>
+                    <label class="radio-label"><input type="radio" name="category" value="Software" checked> <span>Software</span></label>
+                    <label class="radio-label"><input type="radio" name="category" value="Network"> <span>Rede</span></label>
+                    <label class="radio-label"><input type="radio" name="category" value="Account"> <span>Acesso/Conta</span></label>
+                </div>
+            </div>
+
+            <div class="form-group half-width">
+                <label for="affected_equipment">EQUIPAMENTO AFETADO</label>
+                <select id="affected_equipment" name="affected_equipment" required>
+                    <option value="">Selecione o equipamento</option>
+                    <option value="Notebook">Notebook</option>
+                    <option value="Desktop">Desktop/Computador</option>
+                    <option value="Monitor">Monitor</option>
+                    <option value="Impressora">Impressora</option>
+                    <option value="Servidor">Servidor/Sistema</option>
+                    <option value="Outro">Outro</option>
+                </select>
+            </div>
+            
+            <div class="form-group full-width priority-section"> 
+                <label>PRIORIDADE</label>
+                <div class="priority-selector">
+                    <button type="button" class="priority-btn low" data-priority-val="Low">BAIXA</button>
+                    <button type="button" class="priority-btn medium active" data-priority-val="Medium/High">MÉDIA</button>
+                    <button type="button" class="priority-btn high" data-priority-val="High">ALTA</button>
+                </div>
+            </div>
+            <input type="hidden" id="selected-priority-input" name="priority" value="Medium/High"> 
+
+            <div class="form-group full-width">
+                <label for="detailed_description">DESCRIÇÃO DETALHADA</label>
+                <textarea id="detailed_description" name="detailed_description" rows="6" placeholder="Descreva o problema com o máximo de detalhes." required></textarea>
+            </div>
+
+            <div class="form-group full-width submit-area">
+                <button type="submit" class="btn submit-ticket-btn">CRIAR CHAMADO</button>
+            </div>
+        </form>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../script.js"></script>
+</body>
+</html>

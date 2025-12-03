@@ -1,0 +1,487 @@
+/* Importação de fontes */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+/* Variáveis de Cores */
+:root {
+    --bg-dark: #0a0e1c;
+    --bg-medium: #11152a;
+    --primary-blue: #00bfff; /* Tom de azul brilhante */
+    --text-light: #e0e0e0;
+    --text-medium: #b0b0b0;
+    --border-dark: #3a475d;
+    --status-open: #4caf50; /* Verde */
+    --status-inprogress: #ffc107; /* Amarelo/Laranja */
+    --status-closed: #757575; /* Cinza */
+    --priority-high: #ff5252; /* Vermelho */
+    --priority-low: #00e676; /* Verde Claro */
+}
+
+/* Base Global */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-light);
+}
+
+body {
+    background-color: var(--bg-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Estilo do Logo/Header */
+.logo {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 3px;
+    padding: 10px 0;
+}
+
+.app-header {
+    background-color: var(--bg-medium);
+    padding: 10px 40px;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+/* ----------------------------------------------------- */
+/* 1. TELA INICIAL (index.html) */
+/* ----------------------------------------------------- */
+
+.home-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.home-page .logo {
+    position: absolute;
+    top: 20px;
+    left: 40px;
+}
+
+.home-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 0 20px;
+}
+
+.slogan {
+    font-size: 2.5em;
+    max-width: 600px;
+    margin-bottom: 60px;
+    color: var(--primary-blue);
+    text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 40px;
+}
+
+/* Estilo dos Botões (Usado em todas as páginas) */
+.btn {
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    border: 2px solid;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    background: transparent;
+}
+
+.primary-btn {
+    color: var(--text-light);
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+}
+
+.primary-btn:hover {
+    background-color: rgba(0, 191, 255, 0.1);
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.8);
+}
+
+.secondary-btn {
+    color: var(--text-medium);
+    border-color: var(--border-dark);
+}
+
+.secondary-btn:hover {
+    color: var(--text-light);
+    border-color: var(--text-light);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+
+/* ----------------------------------------------------- */
+/* 2. FORMULÁRIO DE NOVO CHAMADO (new-ticket.html) - MELHORADO */
+/* ----------------------------------------------------- */
+
+.form-container {
+    max-width: 900px; /* Aumenta um pouco a largura */
+    margin: 40px auto;
+    padding: 40px;
+    background-color: var(--bg-medium);
+    border-radius: 12px; /* Cantos mais suaves */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); /* Sombra mais profunda */
+}
+
+.form-container h2 {
+    color: var(--primary-blue);
+    text-align: center;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.nexus-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.half-width {
+    flex-basis: calc(50% - 10px);
+}
+
+.full-width {
+    flex-basis: 100%;
+}
+
+.nexus-form label {
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--text-medium);
+    text-transform: uppercase;
+    font-size: 0.8em;
+}
+
+.nexus-form input[type="text"],
+.nexus-form select,
+.nexus-form textarea {
+    padding: 12px;
+    border: 1px solid var(--border-dark);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+    /* Ajustes para selects */
+    appearance: none; 
+}
+
+.nexus-form input:focus,
+.nexus-form select:focus,
+.nexus-form textarea:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+}
+
+/* Estilo para Radio Buttons/Grupos de Botões */
+.radio-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 5px 0;
+}
+
+.radio-label {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-dark);
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+    font-size: 0.9em;
+}
+
+.radio-label input[type="radio"] {
+    display: none; 
+}
+
+.radio-label input[type="radio"]:checked + span {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+/* Seção de Prioridade Separada */
+.priority-section {
+    padding: 15px 0 10px;
+    border-top: 1px solid var(--border-dark);
+    margin-top: 15px;
+}
+.priority-section label {
+    margin-bottom: 15px;
+}
+
+.priority-selector {
+    display: flex;
+    gap: 10px;
+}
+
+.priority-btn {
+    padding: 10px 15px; 
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-dark);
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.priority-btn.active, 
+.priority-btn:hover {
+    color: var(--text-light);
+    border-color: var(--primary-blue);
+    background-color: rgba(0, 191, 255, 0.1);
+}
+
+.priority-btn.low.active { border-color: var(--priority-low); }
+.priority-btn.medium.active { border-color: var(--status-inprogress); }
+.priority-btn.high.active { border-color: var(--priority-high); }
+
+
+/* Estilo do Botão de Submissão */
+.submit-ticket-btn {
+    background: linear-gradient(45deg, #00bfff, #0077c7);
+    border: none;
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0, 191, 255, 0.4);
+    width: 100%; 
+}
+
+.submit-ticket-btn:hover {
+    opacity: 0.9;
+    box-shadow: 0 6px 20px rgba(0, 191, 255, 0.6);
+}
+
+
+/* ----------------------------------------------------- */
+/* 3. LISTAGEM DE CHAMADOS (view-tickets.html) - MELHORADO */
+/* ----------------------------------------------------- */
+
+.dashboard-container {
+    padding: 20px 40px;
+}
+
+/* Área de Filtros */
+.filter-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box label {
+    font-weight: 700;
+    color: var(--text-medium);
+}
+
+.search-box input {
+    padding: 8px 12px;
+    border: 1px solid var(--border-dark);
+    background-color: var(--bg-dark);
+    border-radius: 4px;
+}
+
+.search-btn {
+    background-color: var(--primary-blue);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.filter-by-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-by-group span {
+    font-weight: 700;
+    color: var(--text-medium);
+}
+
+.filter-btn {
+    background-color: var(--bg-medium);
+    border: 1px solid var(--border-dark);
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.filter-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Tabela de Tickets */
+.tickets-table-container {
+    overflow-x: auto;
+    background-color: var(--bg-medium);
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table thead th {
+    background-color: #191f37;
+    padding: 15px;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+table tbody tr {
+    border-bottom: 1px solid var(--border-dark);
+    transition: background-color 0.2s;
+}
+
+table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    font-size: 0.95em;
+    color: var(--text-light); 
+}
+
+/* Indicadores de Status e Prioridade (Círculos e Cores) */
+.status-indicator, .priority-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-indicator.open { background-color: var(--status-open); }
+.status-indicator.in-progress, .status-indicator.high { background-color: var(--status-inprogress); }
+.status-indicator.closed { background-color: var(--status-closed); }
+.status-indicator.low { background-color: var(--priority-low); } 
+
+.priority-indicator.high { background-color: var(--priority-high); }
+.priority-indicator.low { background-color: var(--priority-low); }
+.priority-indicator.pending { background-color: var(--status-inprogress); }
+.priority-indicator.closed { background-color: var(--status-closed); }
+
+
+/* --- MELHORIA DOS BOTÕES DE AÇÃO NA TABELA --- */
+
+table tbody td:last-child {
+    white-space: nowrap; 
+    text-align: center;
+}
+
+.action-btn {
+    padding: 7px 12px; 
+    margin: 0 3px;
+    font-size: 0.85em;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    transition: transform 0.1s, box-shadow 0.2s;
+    text-transform: uppercase;
+}
+
+.action-btn:active {
+    transform: translateY(1px);
+}
+
+/* Botão CONCLUIR (Mais destaque) */
+.complete-btn {
+    background: linear-gradient(180deg, #4CAF50, #388e3c); 
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 150, 0, 0.4);
+}
+.complete-btn:hover {
+    background: linear-gradient(180deg, #388e3c, #2e7d32);
+}
+
+/* Botão CANCELAR (Cor de alerta) */
+.cancel-btn {
+    background-color: var(--priority-high); 
+    color: white;
+    box-shadow: 0 2px 5px rgba(255, 0, 0, 0.4);
+}
+.cancel-btn:hover {
+    background-color: #d32f2f;
+}
+
+/* ----------------------------------------------------- */
+/* 4. ESTILOS DE NAVEGAÇÃO (NAVBAR) */
+/* ----------------------------------------------------- */
+
+.app-header {
+    /* Ajusta o header para usar Flexbox e alinhar logo e navegação */
+    display: flex;
+    justify-content: space-between; /* Espaçamento entre logo e links */
+    align-items: center;
+    padding: 15px 40px; /* Aumenta um pouco o padding vertical */
+    background-color: var(--bg-medium);
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.main-nav {
+    display: flex;
+    gap: 25px; /* Espaçamento entre os links */
+}
+
+.nav-link {
+    color: var(--text-medium);
+    text-decoration: none;
+    font-size: 0.95em;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: color 0.2s, border-bottom 0.2s;
+    padding-bottom: 5px; /* Espaço para o sublinhado */
+}
+
+.nav-link:hover {
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+/* Esconde o logo na página inicial, já que ele é o foco central */
+.home-page .app-header {
+    /* Remove o header superior na página inicial para evitar duplicação com o logo grande */
+    display: none;
+}
