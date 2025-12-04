@@ -1,25 +1,17 @@
 <?php
 
-// ---------------------------------------------------------------------
-// 1. CONFIGURAÇÃO DO BANCO DE DADOS - *** ATUALIZE ESTES VALORES ***
-// ---------------------------------------------------------------------
 $servername = "localhost"; 
-$username = "root"; // EX: seu_usuario_bd
-$password = "";    // EX: sua_senha_bd
+$username = "root"; 
+$password = "";    
 $dbname = "nexus_db"; 
 
-// ---------------------------------------------------------------------
-// 2. CONEXÃO COM O BANCO DE DADOS
-// ---------------------------------------------------------------------
 $conn = new mysqli($servername, $username, $password, $dbname);
 
 if ($conn->connect_error) {
     die("Erro na Conexão com o Banco de Dados: " . $conn->connect_error);
 }
 
-// ---------------------------------------------------------------------
-// 3. PROCESSAMENTO DO FORMULÁRIO
-// ---------------------------------------------------------------------
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     // Captura os campos
@@ -30,10 +22,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $equipment = $_POST['affected_equipment'];
     $description = $_POST['detailed_description'];
     
-    // Simulação: ID do usuário
     $id_cliente = 1; 
 
-    // 4. BUSCAR CHAVE ESTRANGEIRA (id_categoria)
     $stmt_category = $conn->prepare("SELECT id_categoria FROM CATEGORIAS WHERE nome_categoria = ?");
     $stmt_category->bind_param("s", $category_name);
     $stmt_category->execute();
@@ -48,8 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     $stmt_category->close();
 
-    // 5. INSERÇÃO DO NOVO CHAMADO
-    // Adiciona a informação de Departamento na descrição detalhada.
+    
     $full_description = "DEPARTAMENTO: " . $department . " | EQUIPAMENTO: " . $equipment . " | DESCRIÇÃO: " . $description;
 
 

@@ -1,18 +1,11 @@
 <?php
 
-// ---------------------------------------------------------------------
-// 1. CONFIGURAÇÃO DO BANCO DE DADOS - *** ATUALIZE ESTES VALORES ***
-// ---------------------------------------------------------------------
 $servername = "localhost"; 
 $username = "root"; 
 $password = "";    
 $dbname = "nexus_db"; 
 
 header('Content-Type: application/json');
-
-// ---------------------------------------------------------------------
-// 2. CONEXÃO COM O BANCO DE DADOS
-// ---------------------------------------------------------------------
 $conn = new mysqli($servername, $username, $password, $dbname);
 
 if ($conn->connect_error) {
@@ -20,13 +13,10 @@ if ($conn->connect_error) {
     exit();
 }
 
-// ---------------------------------------------------------------------
-// 3. EXCLUSÃO DE CHAMADOS CONCLUÍDOS (status = 'CLOSED')
-// ---------------------------------------------------------------------
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
-    // Apenas chamados fechados podem ser excluídos
+    // Exclusãode chamados com status 'CLOSED'
     $statusToDelete = 'CLOSED';
 
     $sql_delete = "DELETE FROM CHAMADOS WHERE status = ?";

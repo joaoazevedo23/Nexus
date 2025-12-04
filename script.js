@@ -15,7 +15,6 @@ const PRIORITY_MAP = {
 
 $(document).ready(function () {
 
-    // --- LÓGICA DE PRIORIDADE (new-ticket.html) ---
     $('.priority-btn').on('click', function () {
         $('.priority-btn').removeClass('active');
         $(this).addClass('active');
@@ -27,10 +26,8 @@ $(document).ready(function () {
         $('.priority-btn[data-priority-val="Medium/High"]').click();
     }
 
-    // --- LÓGICA DE LISTAGEM (view-tickets.html) ---
     if ($('.dashboard-container').length) {
 
-        // 1. Exibe Alerta de Sucesso
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('status') === 'success' && urlParams.get('id')) {
             const ticketId = urlParams.get('id');
@@ -39,28 +36,23 @@ $(document).ready(function () {
             setTimeout(() => $alert.fadeOut(), 5000);
         }
 
-        // 2. Carrega a lista de tickets
         loadTicketsList();
 
-        // 3. Configura a busca
         $('.search-btn').on('click', function () {
             const searchTerm = $('#search-input').val();
             loadTicketsList(searchTerm);
         });
 
-        // 4. Configura os filtros
         $('.filter-by-group').on('click', '.filter-btn', function () {
             const filterParam = $(this).data('filter');
             loadTicketsList(null, filterParam);
         });
-
-        // 5. Configura o botão de exclusão de dados antigos
         setupDeleteOldDataListener();
     }
 });
 
 /**
- * Faz a chamada AJAX para o PHP para carregar e renderizar a lista de tickets.
+ * Chamada AJAX para o PHP para carregar e renderizar a lista de tickets.
  */
 function loadTicketsList(search = null, filter = null) {
     const $tbody = $('.tickets-table-container table tbody');

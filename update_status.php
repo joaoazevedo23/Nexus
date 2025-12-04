@@ -1,8 +1,5 @@
 <?php
 
-// ---------------------------------------------------------------------
-// 1. CONFIGURAÇÃO DO BANCO DE DADOS - *** ATUALIZE ESTES VALORES ***
-// ---------------------------------------------------------------------
 $servername = "localhost"; 
 $username = "root"; 
 $password = "";    
@@ -10,9 +7,6 @@ $dbname = "nexus_db";
 
 header('Content-Type: application/json');
 
-// ---------------------------------------------------------------------
-// 2. CONEXÃO COM O BANCO DE DADOS
-// ---------------------------------------------------------------------
 $conn = new mysqli($servername, $username, $password, $dbname);
 
 if ($conn->connect_error) {
@@ -20,9 +14,7 @@ if ($conn->connect_error) {
     exit();
 }
 
-// ---------------------------------------------------------------------
-// 3. PROCESSAMENTO DA REQUISIÇÃO (POST)
-// ---------------------------------------------------------------------
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     $id = intval($_POST['id']); 
@@ -34,7 +26,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
          exit();
     }
 
-    // 4. ATUALIZAÇÃO NO BANCO DE DADOS
     $sql_update = "UPDATE CHAMADOS SET status = ?, data_fechamento = NOW() WHERE id_chamado = ?";
     
     $stmt_update = $conn->prepare($sql_update);

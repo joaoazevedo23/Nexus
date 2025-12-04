@@ -46,9 +46,7 @@ body {
     border-bottom: 1px solid var(--border-dark);
 }
 
-/* ----------------------------------------------------- */
-/* 1. TELA INICIAL (index.html) */
-/* ----------------------------------------------------- */
+/* 1. TELA INICIAL */
 
 .home-page {
     display: flex;
@@ -123,9 +121,7 @@ body {
 }
 
 
-/* ----------------------------------------------------- */
-/* 2. FORMULÁRIO DE NOVO CHAMADO (new-ticket.html) - MELHORADO */
-/* ----------------------------------------------------- */
+/* 2. FORMULÁRIO DE NOVO CHAMADO */
 
 .form-container {
     max-width: 900px; /* Aumenta um pouco a largura */
@@ -180,7 +176,6 @@ body {
     border-radius: 4px;
     font-size: 1em;
     transition: border-color 0.3s;
-    /* Ajustes para selects */
     appearance: none; 
 }
 
@@ -191,7 +186,6 @@ body {
     outline: none;
 }
 
-/* Estilo para Radio Buttons/Grupos de Botões */
 .radio-group {
     display: flex;
     gap: 15px;
@@ -276,9 +270,7 @@ body {
 }
 
 
-/* ----------------------------------------------------- */
 /* 3. LISTAGEM DE CHAMADOS (view-tickets.html) - MELHORADO */
-/* ----------------------------------------------------- */
 
 .dashboard-container {
     padding: 20px 40px;
@@ -426,7 +418,7 @@ table tbody td:last-child {
     transform: translateY(1px);
 }
 
-/* Botão CONCLUIR (Mais destaque) */
+/* Botão CONCLUIR*/
 .complete-btn {
     background: linear-gradient(180deg, #4CAF50, #388e3c); 
     color: white;
@@ -436,7 +428,6 @@ table tbody td:last-child {
     background: linear-gradient(180deg, #388e3c, #2e7d32);
 }
 
-/* Botão CANCELAR (Cor de alerta) */
 .cancel-btn {
     background-color: var(--priority-high); 
     color: white;
@@ -446,23 +437,20 @@ table tbody td:last-child {
     background-color: #d32f2f;
 }
 
-/* ----------------------------------------------------- */
 /* 4. ESTILOS DE NAVEGAÇÃO (NAVBAR) */
-/* ----------------------------------------------------- */
 
 .app-header {
-    /* Ajusta o header para usar Flexbox e alinhar logo e navegação */
     display: flex;
     justify-content: space-between; /* Espaçamento entre logo e links */
     align-items: center;
-    padding: 15px 40px; /* Aumenta um pouco o padding vertical */
+    padding: 15px 40px; 
     background-color: var(--bg-medium);
     border-bottom: 1px solid var(--border-dark);
 }
 
 .main-nav {
     display: flex;
-    gap: 25px; /* Espaçamento entre os links */
+    gap: 25px; 
 }
 
 .nav-link {
@@ -480,8 +468,6 @@ table tbody td:last-child {
     border-bottom: 2px solid var(--primary-blue);
 }
 
-/* Esconde o logo na página inicial, já que ele é o foco central */
 .home-page .app-header {
-    /* Remove o header superior na página inicial para evitar duplicação com o logo grande */
     display: none;
 }

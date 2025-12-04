@@ -1,18 +1,11 @@
 <?php
 
-// ---------------------------------------------------------------------
-// 1. CONFIGURAÇÃO DO BANCO DE DADOS - *** ATUALIZE ESTES VALORES ***
-// ---------------------------------------------------------------------
 $servername = "localhost"; 
 $username = "root"; 
 $password = "";    
 $dbname = "nexus_db"; 
 
 header('Content-Type: application/json');
-
-// ---------------------------------------------------------------------
-// 2. CONEXÃO COM O BANCO DE DADOS
-// ---------------------------------------------------------------------
 $conn = new mysqli($servername, $username, $password, $dbname);
 
 if ($conn->connect_error) {
@@ -20,9 +13,6 @@ if ($conn->connect_error) {
     exit();
 }
 
-// ---------------------------------------------------------------------
-// 3. PROCESSAMENTO DA REQUISIÇÃO (GET)
-// ---------------------------------------------------------------------
 if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET['id'])) {
     
     $id = intval($_GET['id']);
@@ -32,8 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET['id'])) {
          $conn->close();
          exit();
     }
-
-    // 4. BUSCA NO BANCO DE DADOS
+    
     $sql = "SELECT 
                 id_chamado, 
                 titulo, 
